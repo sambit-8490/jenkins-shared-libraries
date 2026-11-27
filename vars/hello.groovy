@@ -1,3 +1,3 @@
 def call() {
-    echo 'Hello from Jenkins Shared Library!'
+    echo 'Tests chal rahe hain...'
 }
