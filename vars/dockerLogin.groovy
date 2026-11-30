@@ -1,7 +1,5 @@
-def call(String credentialsId) {
-    withCredentials([usernamePassword(credentialsId: credentialsId,
-                                      usernameVariable: 'DOCKER_USER',
-                                      passwordVariable: 'DOCKER_PASS')]) {
-        sh 'echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin'
+def call(String credentialsId, String hubUser) {
+    withCredentials([string(credentialsId: credentialsId, variable: 'DOCKER_PASS')]) {
+        sh 'echo "$DOCKER_PASS" | docker login -u ' + hubUser + ' --password-stdin'
     }
 }
